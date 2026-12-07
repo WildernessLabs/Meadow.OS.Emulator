@@ -321,8 +321,7 @@ meadow listen
 > **Note:** Older tools (2.x, and 3.0.x before 3.0.3) do not know `socket://`
 > routes. The `SocketConnection` class (Meadow.CLI PR #649) handles raw
 > HCOM/COBS over TCP, which is how Renode exposes the UART. To work on the CLI
-> itself, build it from a `../Meadow.CLI` checkout (override the path with
-> `MEADOW_EMULATOR_CLI_DIR`) and run it with
+> itself, build it from a Meadow.CLI checkout and run it with
 > `dotnet run --project ../Meadow.CLI/Source/Meadow.CLI -- <args>`.
 
 ### App Deployment
@@ -410,7 +409,6 @@ resolved once by `scripts/resolve-locations.sh` and honored by `setup.sh`, `run.
 | Env var                        | Default (auto-detected)                          |
 |---------------------------------|---------------------------------------------------|
 | `MEADOW_EMULATOR_OS_DIR`        | `../Meadow` (legacy) / `../Meadow.OS` (rebase)    |
-| `MEADOW_EMULATOR_CLI_DIR`       | `../Meadow.CLI`                                   |
 | `MEADOW_EMULATOR_ESP_DIR`       | `../Meadow-ESP32`                                 |
 | `MEADOW_EMULATOR_SAMPLES_DIR`   | `../Meadow.Samples`                               |
 
@@ -418,7 +416,7 @@ If unset, each falls back to an auto-detect chain against sibling directory name
 `MEADOW_EMULATOR_OS_DIR` also checks `../Legacy`/`../Rebase`, and `MEADOW_EMULATOR_ESP_DIR`
 also checks `$MEADOW_EMULATOR_OS_DIR/esp32`). `RENODE_PATH` (a Renode fork checkout) and
 `ESP32_FW_PATH` (a direct path to a built `MeadowComms.elf`) are separate, pre-existing,
-more-specific overrides and are unaffected by these four.
+more-specific overrides and are unaffected by these three.
 
 ### Custom Renode Fork (required)
 

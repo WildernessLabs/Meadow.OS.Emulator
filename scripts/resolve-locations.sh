@@ -17,7 +17,6 @@
 #
 # Exports:
 #   MEADOW_EMULATOR_OS_DIR       — Meadow OS source repo (legacy or rebase, per mode)
-#   MEADOW_EMULATOR_CLI_DIR      — Meadow.CLI repo
 #   MEADOW_EMULATOR_SAMPLES_DIR  — Meadow.Samples repo
 #   MEADOW_EMULATOR_ESP_DIR      — ESP32 coprocessor firmware repo
 #
@@ -49,7 +48,6 @@ if [ -z "$MEADOW_EMULATOR_OS_DIR" ]; then
     fi
 fi
 
-: "${MEADOW_EMULATOR_CLI_DIR:=$_RL_PARENT_DIR/Meadow.CLI}"
 : "${MEADOW_EMULATOR_SAMPLES_DIR:=$_RL_PARENT_DIR/Meadow.Samples}"
 
 if [ -z "$MEADOW_EMULATOR_ESP_DIR" ]; then
@@ -62,4 +60,4 @@ if [ -z "$MEADOW_EMULATOR_ESP_DIR" ]; then
     fi
 fi
 
-export MEADOW_EMULATOR_OS_DIR MEADOW_EMULATOR_CLI_DIR MEADOW_EMULATOR_SAMPLES_DIR MEADOW_EMULATOR_ESP_DIR
+export MEADOW_EMULATOR_OS_DIR MEADOW_EMULATOR_SAMPLES_DIR MEADOW_EMULATOR_ESP_DIR

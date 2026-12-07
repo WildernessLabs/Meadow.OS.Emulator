@@ -3,7 +3,7 @@ set -e
 
 SCRIPT_DIR="$( cd "$(dirname "$0")" ; pwd -P )"
 
-# Resolve sibling-repo locations (MEADOW_EMULATOR_OS_DIR, _CLI_DIR, _ESP_DIR, _SAMPLES_DIR)
+# Resolve sibling-repo locations (MEADOW_EMULATOR_OS_DIR, _ESP_DIR, _SAMPLES_DIR)
 source "$SCRIPT_DIR/scripts/resolve-locations.sh" legacy
 
 MEADOW_DIR="$MEADOW_EMULATOR_OS_DIR"

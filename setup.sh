@@ -67,7 +67,7 @@ while [[ $# -gt 0 ]]; do
             echo "  --dryrun        Show commands that would be run without executing them"
             echo ""
             echo "Override sibling-repo locations with MEADOW_EMULATOR_OS_DIR,"
-            echo "MEADOW_EMULATOR_CLI_DIR, MEADOW_EMULATOR_ESP_DIR, MEADOW_EMULATOR_SAMPLES_DIR"
+            echo "MEADOW_EMULATOR_ESP_DIR, MEADOW_EMULATOR_SAMPLES_DIR"
             echo "(see README). If unset, each is auto-detected from sibling directories."
             echo ""
             echo "Checks and installs all prerequisites for building and running"
@@ -226,8 +226,7 @@ check_repo() {
 }
 
 check_repo "$(basename "$MEADOW_DIR")" "$MEADOW_DIR"
-# Meadow.CLI comes from the dotnet global tool (above); a source checkout in
-# $MEADOW_EMULATOR_CLI_DIR is only needed to work on the CLI itself.
+# Meadow.CLI comes from the dotnet global tool (above); no source checkout is needed.
 check_repo "Meadow.Samples" "$MEADOW_EMULATOR_SAMPLES_DIR"
 
 # ============================================================
