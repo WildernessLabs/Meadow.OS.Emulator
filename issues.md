@@ -18,6 +18,8 @@
 once by a new shared `scripts/resolve-locations.sh`, sourced by `setup.sh`, `run.sh`, and both
 build scripts. `--legacy`/`--rebase` are now pure mode switches — a trailing `DIR` argument now
 errors explicitly instead of being silently accepted or discarded. Documented in README.md.
+`MEADOW_EMULATOR_CLI_DIR` was later removed: no script used it once Meadow.CLI 3.0.3+
+supported socket routes as a global tool.
 
 ## 2. Wrong build script used against the Rebase (Meadow.OS) repo
 

@@ -168,7 +168,7 @@ while [[ $# -gt 0 ]]; do
             echo "  --pid-file=FILE Write Renode's process ID to FILE, for tools that stop it."
             echo ""
             echo "Override sibling-repo locations with MEADOW_EMULATOR_OS_DIR,"
-            echo "MEADOW_EMULATOR_CLI_DIR, MEADOW_EMULATOR_ESP_DIR, MEADOW_EMULATOR_SAMPLES_DIR"
+            echo "MEADOW_EMULATOR_ESP_DIR, MEADOW_EMULATOR_SAMPLES_DIR"
             echo "(see README). If unset, each is auto-detected from sibling directories."
             echo ""
             echo "Config files:"
@@ -193,7 +193,7 @@ done
 set -- "${POSITIONAL_ARGS[@]}"
 SCRIPT="$1"
 
-# Resolve sibling-repo locations (MEADOW_EMULATOR_OS_DIR, _CLI_DIR, _ESP_DIR, _SAMPLES_DIR)
+# Resolve sibling-repo locations (MEADOW_EMULATOR_OS_DIR, _ESP_DIR, _SAMPLES_DIR)
 source "$SCRIPT_DIR/scripts/resolve-locations.sh" "$( [ "$LEGACY" = true ] && echo legacy || echo rebase )"
 
 # Select default script based on config + overrides
