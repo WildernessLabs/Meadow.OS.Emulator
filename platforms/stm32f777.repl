@@ -35,6 +35,12 @@ flash: Memory.MappedMemory @ {
 rom: Memory.MappedMemory @ sysbus 0x1FFF0000
     size: 0x10000
 
+// Backup SRAM, 4 KB.  Meadow.OS and Legacy keep the text of a runtime fault
+// here so that the next boot can report it, and battery-backed data.  Like the
+// RTC backup registers it keeps its contents across a software reset.
+bkpsram: Memory.MappedMemory @ sysbus 0x40024000
+    size: 0x1000
+
 // --- Flash Controller ---
 flash_controller: MTD.STM32F4_FlashController @ sysbus 0x40023C00
     flash: flash
